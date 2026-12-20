@@ -163,7 +163,7 @@ func isLeapYear(year int64, pattern LeapYearsPattern) bool {
 
 	case HabashAlHasib:
 		switch year {
-		case 2, 5, 8, 11, 13, 16, 19, 21, 24, 27, 30:
+		case 2, 5, 8, 11, 13, 16, 19, 21, 24, 27, 0:
 			return true
 		}
 	}
