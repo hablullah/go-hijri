@@ -83,3 +83,22 @@ func Test_Hijri_Bidirectional(t *testing.T) {
 		date = date.AddDate(0, 0, 1)
 	}
 }
+
+func Test_Hijri_HabashAlHasib_Bidirectional(t *testing.T) {
+	// Verify 30th year of a 30-year cycle (e.g., 30 H) is treated as a leap year
+	// in HabashAlHasib pattern so CreateHijriDate <-> ToGregorian round-trips cleanly.
+	date := time.Date(650, 1, 1, 0, 0, 0, 0, time.UTC)
+	end := time.Date(653, 1, 1, 0, 0, 0, 0, time.UTC)
+	for date.Before(end) {
+		h, err := hijri.CreateHijriDate(date, hijri.HabashAlHasib)
+		if err != nil {
+			t.Fatalf("CreateHijriDate(%s) error: %v", date.Format("2006-01-02"), err)
+		}
+		got := h.ToGregorian().Format("2006-01-02")
+		want := date.Format("2006-01-02")
+		if got != want {
+			t.Fatalf("HabashAlHasib round-trip mismatch for %s: Hijri %04d-%02d-%02d -> %s", want, h.Year, h.Month, h.Day, got)
+		}
+		date = date.AddDate(0, 0, 1)
+	}
+}
